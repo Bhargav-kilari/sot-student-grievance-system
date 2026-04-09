@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mt-4 mb-3 align-items-center">
+    <div class="col-md-6 fade-in-up">
+        <div class="d-flex align-items-center gap-3">
+            <div class="bg-dark text-white rounded p-3 d-flex align-items-center justify-content-center shadow" style="width: 50px; height: 50px;">
+                <i class="fas fa-shield-alt fs-4"></i>
+            </div>
+            <div>
+                <h2 class="fw-bold mb-0">Admin Dashboard</h2>
+                <p class="text-muted mb-0">Manage and resolve student grievances.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mt-3 mt-md-0 fade-in-up delay-100">
+        <form method="GET" action="{{ url_for('admin_dashboard') }}" class="d-flex justify-content-md-end gap-2">
+            <div class="input-group" style="max-width: 300px;">
+                <span class="input-group-text bg-white"><i class="fas fa-filter text-muted"></i></span>
+                <select name="status" class="form-select" onchange="this.form.submit()">
+                    <option value="">All Statuses</option>
+                    <option value="Pending" {% if request.args.get('status') == 'Pending' %}selected{% endif %}>Pending</option>
+                    <option value="In Progress" {% if request.args.get('status') == 'In Progress' %}selected{% endif %}>In Progress</option>
+                    <option value="Resolved" {% if request.args.get('status') == 'Resolved' %}selected{% endif %}>Resolved</option>
+                </select>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row mt-4 fade-in-up delay-200">
+    <div class="col-12">
+        <div class="glass-card p-0 overflow-hidden border-top border-4 border-dark">
+            <div class="p-0">
+                {% if grievances %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">Grievance ID</th>
+                                    <th>Student ID</th>
+                                    <th>Subject</th>
+                                    <th>Description</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th class="pe-4 text-center">Update Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for g in grievances %}
+                                <tr>
+                                    <td class="ps-4 text-muted small fw-bold">#{{ '%04d' % g.id }}</td>
+                                    <td><span class="fw-bold text-dark">{{ g.student_id }}</span></td>
+                                    <td>
+                                        <div class="fw-medium text-dark text-truncate" style="max-width: 150px;" title="{{ g.subject }}">{{ g.subject }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="text-muted text-truncate small" style="max-width: 250px;" title="{{ g.description }}">{{ g.description }}</div>
+                                    </td>
+                                    <td>
+                                        <span class="badge status-{{ g.status | replace(' ', '-') }} rounded-pill">
+                                            {{ g.status }}
+                                        </span>
+                                    </td>
+                                    <td class="small">{{ g.date.strftime('%Y-%m-%d') }}</td>
+                                    <td class="pe-4">
+                                        <form method="POST" action="{{ url_for('update_status', id=g.id) }}" class="d-flex align-items-center gap-2 m-0 justify-content-center">
+                                            <select name="status" class="form-select form-select-sm border-2 rounded-pill shadow-sm" style="width: 130px;">
+                                                <option value="Pending" {% if g.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                                <option value="In Progress" {% if g.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                                <option value="Resolved" {% if g.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                                            </select>
+                                            <button type="submit" class="btn btn-dark btn-sm rounded-pill shadow-sm px-3">
+                                                Update
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center p-5">
+                        <div class="bg-light rounded-circle d-inline-flex p-4 mb-3">
+                            <i class="fas fa-check-double fa-3x text-muted opacity-50"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">All Caught Up!</h5>
+                        <p class="text-muted">There are no grievances matching this criteria at the moment.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

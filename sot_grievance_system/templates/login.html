@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center min-vh-75 align-items-center mt-5">
+    <div class="col-md-6 col-lg-4">
+        <div class="glass-card fade-in-up">
+            <div class="text-center mb-4">
+                <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-inline-flex p-3 mb-3">
+                    <i class="fas fa-user-graduate fa-2x"></i>
+                </div>
+                <h3 class="fw-bold">Welcome Back</h3>
+                <p class="text-muted small">Log in to track your grievances.</p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-medium text-dark small">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white bg-opacity-75"><i class="fas fa-envelope text-muted"></i></span>
+                        <input type="email" class="form-control" id="email" name="email" required placeholder="name@sot.edu">
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between">
+                        <label for="password" class="form-label fw-medium text-dark small">Password</label>
+                        <a href="#" class="text-muted small text-decoration-none" style="font-size: 0.8rem;">Forgot password?</a>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white bg-opacity-75"><i class="fas fa-lock text-muted"></i></span>
+                        <input type="password" class="form-control" id="password" name="password" required placeholder="••••••••">
+                    </div>
+                </div>
+                
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary d-flex justify-content-center align-items-center gap-2 py-2">
+                        <span>Log In</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-4 pt-3 border-top border-light">
+                <p class="text-muted mb-0 small">Don't have an account? <a href="{{ url_for('register') }}" class="text-primary text-decoration-none fw-bold">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

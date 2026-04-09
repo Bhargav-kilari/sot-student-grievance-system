@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center min-vh-75 mt-5 pt-lg-4">
+    <div class="col-lg-6 mb-5 mb-lg-0 fade-in-up">
+        <div class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-3 fw-bold shadow-sm d-inline-flex align-items-center gap-2">
+            <span class="spinner-grow spinner-grow-sm text-primary" role="status" aria-hidden="true" style="animation-duration: 2s;"></span>
+            Student Support Portal
+        </div>
+        <h1 class="display-4 fw-bold mb-4 text-dark lh-sm">
+            Empowering Your Voice at <span class="text-primary position-relative d-inline-block">
+                SOT
+                <svg class="position-absolute w-100" viewBox="0 0 100 20" style="bottom: -10px; left: 0; fill: var(--primary-color); opacity: 0.2;"><path d="M0 10 Q 50 20 100 10" stroke="#4F46E5" stroke-width="3" fill="transparent"/></svg>
+            </span>
+        </h1>
+        <p class="lead text-muted mb-5 pe-lg-5 fw-normal">
+            A seamless, transparent, and efficient way to raise concerns and track their resolution. We are committed to a better campus experience.
+        </p>
+        <div class="d-flex gap-3">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm d-flex align-items-center gap-2">
+                Get Started <i class="fas fa-arrow-right fs-6"></i>
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-secondary btn-lg rounded-pill px-4 bg-white shadow-sm d-flex align-items-center gap-2">
+                Log In <i class="fas fa-sign-in-alt fs-6"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-6 position-relative fade-in-up delay-200">
+        <div class="glass-card text-center p-5 position-relative overflow-hidden" style="z-index: 1;">
+            <div class="position-absolute top-0 end-0 p-3 opacity-25">
+                <i class="fas fa-shield-alt fa-3x text-primary"></i>
+            </div>
+            <i class="fas fa-comments text-primary mb-4" style="font-size: 5rem; opacity: 0.9;"></i>
+            <h3 class="fw-bold mb-3 text-dark">Track in Real-Time</h3>
+            <p class="text-muted mb-0 lh-lg">
+                Submit an issue from anywhere and get detailed updates as our administration works to resolve it efficiently.
+            </p>
+            
+            <div class="mt-4 pt-3 border-top border-light d-flex justify-content-around text-muted small fw-medium">
+                <div><i class="fas fa-clock text-warning mb-1 fs-5"></i><br>24/7 Access</div>
+                <div><i class="fas fa-check-circle text-success mb-1 fs-5"></i><br>Fast Resolution</div>
+                <div><i class="fas fa-lock text-secondary mb-1 fs-5"></i><br>Secure</div>
+            </div>
+        </div>
+        <!-- Decorative blobs -->
+        <div class="position-absolute bg-primary rounded-circle opacity-25" style="width: 300px; height: 300px; filter: blur(60px); top: -50px; right: -50px; z-index: 0;"></div>
+        <div class="position-absolute rounded-circle opacity-25" style="background: #10B981; width: 250px; height: 250px; filter: blur(60px); bottom: -50px; left: -50px; z-index: 0;"></div>
+    </div>
+</div>
+{% endblock %}

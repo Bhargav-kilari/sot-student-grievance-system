@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mt-4 mb-3">
+    <div class="col-md-8 fade-in-up">
+        <h2 class="fw-bold">Welcome, {{ user.name.split(' ')[0] }}!</h2>
+        <p class="text-muted mb-0"><i class="fas fa-building me-1"></i> Department of {{ user.department }}</p>
+    </div>
+    <div class="col-md-4 text-md-end mt-3 mt-md-0 fade-in-up delay-100">
+        <a href="{{ url_for('submit_grievance') }}" class="btn btn-primary shadow-sm rounded-pill px-4 py-2">
+            <i class="fas fa-plus-circle me-1"></i> New Grievance
+        </a>
+    </div>
+</div>
+
+<div class="row mt-4 fade-in-up delay-200">
+    <div class="col-12">
+        <div class="glass-card p-0 overflow-hidden text-dark">
+            <div class="bg-light bg-opacity-75 p-3 border-bottom d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold"><i class="fas fa-history text-primary me-2"></i>Your Grievance History</h5>
+                <span class="badge bg-primary rounded-pill">{{ grievances|length }} total</span>
+            </div>
+            
+            <div class="p-0">
+                {% if grievances %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">Ticket ID</th>
+                                    <th>Subject</th>
+                                    <th>Submitted On</th>
+                                    <th>Status</th>
+                                    <th class="pe-4 text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for g in grievances %}
+                                <tr>
+                                    <td class="ps-4 fw-medium text-muted">#{{ '%04d' % g.id }}</td>
+                                    <td class="fw-medium">{{ g.subject }}</td>
+                                    <td>{{ g.date.strftime('%b %d, %Y - %H:%M') }}</td>
+                                    <td>
+                                        <span class="badge status-{{ g.status | replace(' ', '-') }} rounded-pill">
+                                            {% if g.status == 'Pending' %}
+                                                <i class="fas fa-clock me-1"></i>
+                                            {% elif g.status == 'In Progress' %}
+                                                <i class="fas fa-sync fa-spin me-1"></i>
+                                            {% elif g.status == 'Resolved' %}
+                                                <i class="fas fa-check-circle me-1"></i>
+                                            {% endif %}
+                                            {{ g.status }}
+                                        </span>
+                                    </td>
+                                    <td class="pe-4 text-center">
+                                        <button class="btn btn-sm btn-outline-primary rounded-pill" data-bs-toggle="modal" data-bs-target="#grievanceModal{{ g.id }}">
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                
+                                <!-- View Modal -->
+                                <div class="modal fade" id="grievanceModal{{ g.id }}" tabindex="-1" aria-hidden="true">
+                                  <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content border-0 shadow-lg" style="border-radius: 1rem;">
+                                      <div class="modal-header border-bottom-0 pb-0">
+                                        <h5 class="modal-title fw-bold">Ticket #{{ '%04d' % g.id }}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                      </div>
+                                      <div class="modal-body">
+                                        <div class="mb-3">
+                                            <span class="badge status-{{ g.status | replace(' ', '-') }} rounded-pill mb-2">{{ g.status }}</span>
+                                            <h6 class="fw-bold mb-1">{{ g.subject }}</h6>
+                                            <small class="text-muted">{{ g.date.strftime('%B %d, %Y at %I:%M %p') }}</small>
+                                        </div>
+                                        <div class="bg-light p-3 rounded-3 mb-3 border">
+                                            <p class="mb-0">{{ g.description }}</p>
+                                        </div>
+                                        {% if g.remarks %}
+                                        <div class="bg-primary bg-opacity-10 p-3 rounded-3 border border-primary border-opacity-25">
+                                            <h6 class="fw-bold text-primary mb-1"><i class="fas fa-user-shield me-1"></i> Admin Remarks</h6>
+                                            <p class="mb-0 text-dark small">{{ g.remarks }}</p>
+                                        </div>
+                                        {% endif %}
+                                      </div>
+                                      <div class="modal-footer border-top-0 pt-0">
+                                        <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center p-5">
+                        <div class="bg-light rounded-circle d-inline-flex p-4 mb-3">
+                            <i class="fas fa-inbox fa-3x text-muted opacity-50"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">No Grievances Yet</h5>
+                        <p class="text-muted">You haven't submitted any grievances. If you have an issue, feel free to raise it.</p>
+                        <a href="{{ url_for('submit_grievance') }}" class="btn btn-outline-primary rounded-pill mt-2">Submit a Grievance</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
